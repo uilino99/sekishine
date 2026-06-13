@@ -1,0 +1,447 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Seki Shine | Premier Car Wash Samoa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface-container": "#eeeef0","on-tertiary-fixed-variant": "#43474b","tertiary-fixed": "#dfe3e7",
+        "surface-container-highest": "#e2e2e5","primary-fixed-dim": "#9acbff","tertiary": "#565b5e",
+        "on-secondary": "#ffffff","on-secondary-container": "#047240","on-surface-variant": "#404751",
+        "tertiary-container": "#6e7377","primary-container": "#0077be","on-primary-fixed-variant": "#004a79",
+        "on-error": "#ffffff","surface-container-low": "#f3f3f6","on-primary-fixed": "#001d34",
+        "secondary": "#006d3d","on-secondary-fixed-variant": "#00522d","on-tertiary-container": "#f5f9fd",
+        "surface-bright": "#f9f9fc","on-error-container": "#93000a","inverse-surface": "#2f3133",
+        "secondary-fixed-dim": "#7ed99e","surface-variant": "#e2e2e5","on-primary-container": "#f7f9ff",
+        "secondary-container": "#97f3b5","on-primary": "#ffffff","surface-container-high": "#e8e8ea",
+        "primary-fixed": "#cfe5ff","inverse-on-surface": "#f0f0f3","on-secondary-fixed": "#00210f",
+        "on-background": "#1a1c1e","primary": "#005e97","tertiary-fixed-dim": "#c3c7cb",
+        "secondary-fixed": "#9af6b8","error": "#ba1a1a","on-surface": "#1a1c1e","outline": "#707882",
+        "surface-dim": "#dadadc","on-tertiary-fixed": "#171c1f","on-tertiary": "#ffffff",
+        "surface": "#f9f9fc","surface-tint": "#00629e","outline-variant": "#c0c7d2",
+        "background": "#f9f9fc","inverse-primary": "#9acbff","error-container": "#ffdad6",
+        "surface-container-lowest": "#ffffff"
+      },
+      borderRadius: { "DEFAULT": "0.25rem","lg": "0.5rem","xl": "0.75rem","full": "9999px" },
+      spacing: { "base":"8px","xs":"4px","gutter":"24px","margin-desktop":"64px","sm":"12px","margin-mobile":"16px","md":"24px","lg":"48px","xl":"80px" },
+      fontFamily: { "display-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"title-lg":["Plus Jakarta Sans"],"body-lg":["Work Sans"],"label-sm":["JetBrains Mono"],"headline-md-mobile":["Plus Jakarta Sans"],"body-md":["Work Sans"],"display-lg-mobile":["Plus Jakarta Sans"] },
+      fontSize: {
+        "display-lg": ["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"800"}],
+        "headline-md": ["32px",{"lineHeight":"40px","fontWeight":"700"}],
+        "title-lg": ["20px",{"lineHeight":"28px","fontWeight":"600"}],
+        "body-lg": ["18px",{"lineHeight":"28px","fontWeight":"400"}],
+        "label-sm": ["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"500"}],
+        "headline-md-mobile": ["24px",{"lineHeight":"32px","fontWeight":"700"}],
+        "body-md": ["16px",{"lineHeight":"24px","fontWeight":"400"}],
+        "display-lg-mobile": ["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+.material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align:middle; }
+.liquid-hover:hover { box-shadow:0 10px 40px -10px rgba(0,94,151,0.2); transform:translateY(-4px); }
+.glass-panel { background:rgba(255,255,255,0.7); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+
+/* Contact popup */
+#booking-modal { display:none; }
+#booking-modal.open { display:flex; }
+
+/* Mobile menu */
+#mobile-menu { display:none; }
+#mobile-menu.open { display:block; }
+</style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- ============================================================ -->
+<!-- CONTACT POPUP (replaces booking modal) -->
+<!-- ============================================================ -->
+<div id="booking-modal" class="fixed inset-0 z-[100] items-center justify-center p-4" style="background:rgba(0,0,0,0.5);">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-8 text-center">
+    <button id="close-modal" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors" aria-label="Close" style="position:absolute;">
+      <span class="material-symbols-outlined text-on-surface-variant">close</span>
+    </button>
+
+    <div class="w-20 h-20 bg-primary-fixed rounded-full flex items-center justify-center mx-auto mb-5">
+      <span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings:'FILL' 1;">directions_car</span>
+    </div>
+
+    <h2 class="font-headline-md text-headline-md-mobile text-on-background mb-2">Book Full Car Detailing</h2>
+    <p class="font-body-md text-on-surface-variant mb-8">Give us a call or send us a message on Facebook and we'll sort you out!</p>
+
+    <div class="flex flex-col gap-3">
+      <a href="tel:+6857673740" class="flex items-center justify-center gap-3 bg-primary text-on-primary px-6 py-4 rounded-xl font-display-lg text-body-md font-bold uppercase active:scale-95 transition-transform">
+        <span class="material-symbols-outlined">call</span> Call +685 7673740
+      </a>
+      <a href="https://www.facebook.com/p/SEKI-SHINE-CAR-WASH-100085813929223/" target="_blank" rel="noopener" class="flex items-center justify-center gap-3 bg-secondary text-on-secondary px-6 py-4 rounded-xl font-display-lg text-body-md font-bold uppercase active:scale-95 transition-transform">
+        <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        Message on Facebook
+      </a>
+    </div>
+
+    <p class="font-label-sm text-on-surface-variant mt-6 uppercase">Mon – Sat &nbsp;·&nbsp; 8:00 AM – 5:00 PM</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOP NAV -->
+<!-- ============================================================ -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md shadow-[0_4px_20px_-5px_rgba(0,94,151,0.1)]">
+  <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-full mx-auto">
+    <div class="font-display-lg text-title-lg font-black tracking-tighter text-primary dark:text-primary-fixed-dim uppercase">
+      Seki Shine
+    </div>
+    <!-- Desktop nav links -->
+    <div class="hidden md:flex items-center gap-lg">
+      <a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary dark:border-primary-fixed-dim pb-1 font-bold font-body-md text-body-md transition-colors duration-300" href="#">Home</a>
+      <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#services">Services</a>
+      <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#about">About</a>
+      <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary transition-colors duration-300" href="#contact">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button onclick="openModal()" class="bg-primary text-on-primary px-6 py-2 rounded-full font-display-lg text-label-sm font-bold tracking-wider uppercase active:scale-95 transition-transform duration-200">
+        BOOK NOW
+      </button>
+      <!-- Hamburger (mobile only) -->
+      <button id="hamburger" class="md:hidden flex flex-col justify-center gap-1.5 w-10 h-10 rounded-lg hover:bg-surface-container transition-colors" aria-label="Open menu">
+        <span class="block w-6 h-0.5 bg-on-surface mx-auto transition-all" id="hb-1"></span>
+        <span class="block w-6 h-0.5 bg-on-surface mx-auto transition-all" id="hb-2"></span>
+        <span class="block w-6 h-0.5 bg-on-surface mx-auto transition-all" id="hb-3"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu dropdown -->
+  <div id="mobile-menu" class="md:hidden border-t border-outline-variant bg-surface px-margin-mobile py-4 space-y-3">
+    <a class="block font-body-md text-body-md text-on-surface font-semibold py-2" href="#" onclick="closeMobileMenu()">Home</a>
+    <a class="block font-body-md text-body-md text-on-surface-variant py-2" href="#services" onclick="closeMobileMenu()">Services</a>
+    <a class="block font-body-md text-body-md text-on-surface-variant py-2" href="#about" onclick="closeMobileMenu()">About</a>
+    <a class="block font-body-md text-body-md text-on-surface-variant py-2" href="#contact" onclick="closeMobileMenu()">Contact</a>
+    <a href="tel:+6857673740" class="flex items-center gap-2 text-primary font-body-md font-semibold py-2">
+      <span class="material-symbols-outlined text-base">call</span> +685 7673740
+    </a>
+  </div>
+</nav>
+
+<main class="pt-20">
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section class="relative h-[90vh] min-h-[600px] flex items-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover" alt="Premium car wash in Samoa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCia_zM7drYZtsv_lM_taGK5EM2we9GDfqiAB_g07LOAtJdHXv8EZvr20xWujJiaIil-FroKRGNzzluNTimjnbG8h0NTvKiT9P30idfSD_POMK3YN-rtCtxBtQYQ-h63NmFJqyMcr9su2ph0t2xYze8W2pAWaSOKaJQsLaZoo2giNa4UHDR_BtZC9QAOpjdzccFOyRLUiosuzd8KdrDOiVD_9qwVLwCbQ5rJLVRiPCFXAgVX6yqFyjYe1ENLBqni_UWzuOl8L4hljc">
+    <div class="absolute inset-0 bg-gradient-to-r from-background/90 via-background/40 to-transparent"></div>
+  </div>
+  <div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto w-full">
+    <div class="max-w-2xl">
+      <span class="inline-block mb-4 px-4 py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm">
+        PREMIER CAR CARE IN SAMOA
+      </span>
+      <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight text-on-background">
+        The Ultimate <span class="text-primary">Shine</span> in Samoa
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
+        Experience automotive perfection with our eco-conscious, premium detailing services. We treat every vehicle like island royalty.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <button onclick="openModal()" class="bg-primary text-on-primary px-8 py-4 rounded-xl font-display-lg text-body-md font-bold uppercase shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95">
+          Book Your Wash
+        </button>
+        <a href="#services" class="glass-panel border-2 border-primary/20 text-primary px-8 py-4 rounded-xl font-display-lg text-body-md font-bold uppercase hover:bg-primary/5 transition-all text-center">
+          View Services
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+    <svg class="relative block w-full h-24 fill-background" preserveAspectRatio="none" viewBox="0 0 1200 120">
+      <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C58.47,105.42,118.7,112.55,178.53,108.66,238.37,104.77,281.47,75.43,321.39,56.44Z"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SERVICES / BOOKING CTA -->
+<!-- ============================================================ -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto" id="services">
+  <div class="bg-surface-container-low rounded-3xl p-8 md:p-lg text-center border border-primary/10 shadow-lg">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-background mb-6">
+        Book Appointment for Detailing
+      </h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+        Give your vehicle the royal treatment it deserves. Our master detailers use premium, eco-friendly products to restore your car's showroom finish and protect it against the harsh island elements.
+      </p>
+      <div class="flex flex-col items-center gap-4">
+        <button onclick="openModal()" class="bg-primary text-on-primary px-12 py-4 rounded-xl font-display-lg text-body-md font-bold uppercase shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-all active:scale-95">
+          BOOK APPOINTMENT
+        </button>
+        <div class="flex items-center gap-6 mt-2 flex-wrap justify-center">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">verified</span>
+            <span class="font-label-sm text-on-surface-variant uppercase">Premium Care</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">verified</span>
+            <span class="font-label-sm text-on-surface-variant uppercase">Eco-Friendly</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">call</span>
+            <a href="tel:+6857673740" class="font-label-sm text-primary uppercase hover:underline">+685 7673740</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ABOUT -->
+<!-- ============================================================ -->
+<section class="bg-surface-container-low py-xl overflow-hidden" id="about">
+  <div class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-lg">
+    <div class="w-full md:w-1/2 relative">
+      <div class="absolute -top-6 -left-6 w-32 h-32 bg-secondary-container/30 rounded-full blur-3xl"></div>
+      <img class="rounded-3xl shadow-2xl relative z-10 aspect-[4/3] object-cover w-full" src="images/uili-family.jpg" alt="Faamaoni and Lisalow Uili and their family">
+      <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-primary-container/10 rounded-full blur-2xl"></div>
+    </div>
+    <div class="w-full md:w-1/2">
+      <h3 class="font-label-sm text-primary mb-2 tracking-widest uppercase">Our Story</h3>
+      <h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-background mb-6">A Family Business Rooted in Samoa</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+        At Seki Shine, we believe that a clean car is more than just maintenance — it's a reflection of pride. Founded right here in Apia by <strong>Faamaoni and Lisalow Uili</strong>, our family-run business was built from the ground up with a commitment to providing the highest quality care for our community's vehicles.
+      </p>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+        Today, we use state-of-the-art eco-friendly products that are safe for our beautiful island environment. We don't just wash cars — we rejuvenate them, ensuring every customer drives away feeling 'Seki'.
+      </p>
+      <div class="flex items-center gap-gutter">
+        <div class="text-center">
+          <div class="font-display-lg text-headline-md text-secondary">10+</div>
+          <div class="font-label-sm text-on-surface-variant">YEARS EXPERIENCE</div>
+        </div>
+        <div class="text-center">
+          <div class="font-display-lg text-headline-md text-secondary">5k+</div>
+          <div class="font-label-sm text-on-surface-variant">HAPPY CLIENTS</div>
+        </div>
+        <div class="text-center">
+          <div class="font-display-lg text-headline-md text-secondary">100%</div>
+          <div class="font-label-sm text-on-surface-variant">ISLAND PRIDE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TESTIMONIALS -->
+<!-- ============================================================ -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+  <div class="text-center mb-lg">
+    <h2 class="font-headline-md text-headline-md-mobile md:text-headline-md text-on-background">What Our Community Says</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+    <div class="bg-surface-container-lowest p-8 rounded-2xl border border-primary/5 shadow-sm">
+      <div class="flex text-secondary-fixed-dim mb-4">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface italic mb-6">"Hands down the best car wash in Apia. The attention to detail is incredible. My truck looked brand new after the Premium Detail!"</p>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center font-bold text-primary">TM</div>
+        <div>
+          <div class="font-title-lg text-on-surface">Tala Manu</div>
+          <div class="font-label-sm text-on-surface-variant">Local Business Owner</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-8 rounded-2xl border border-primary/5 shadow-sm">
+      <div class="flex text-secondary-fixed-dim mb-4">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface italic mb-6">"Fast, friendly, and affordable. Highly recommend for anyone who cares about their car."</p>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center font-bold text-secondary">SL</div>
+        <div>
+          <div class="font-title-lg text-on-surface">Sina Latu</div>
+          <div class="font-label-sm text-on-surface-variant">Local Customer</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-surface-container-lowest p-8 rounded-2xl border border-primary/5 shadow-sm">
+      <div class="flex text-secondary-fixed-dim mb-4">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-surface italic mb-6">"The detailing removed all the beach sand from my interior and it smells amazing. Seki as!"</p>
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-tertiary-fixed rounded-full flex items-center justify-center font-bold text-tertiary">FF</div>
+        <div>
+          <div class="font-title-lg text-on-surface">Fia Fia</div>
+          <div class="font-label-sm text-on-surface-variant">Local Customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CONTACT / VISIT US -->
+<!-- ============================================================ -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto" id="contact">
+  <div class="bg-primary rounded-3xl overflow-hidden flex flex-col lg:flex-row">
+    <div class="w-full lg:w-1/2 p-lg text-on-primary">
+      <h2 class="font-headline-md text-headline-md-mobile md:text-headline-md mb-8">Visit Us Today</h2>
+      <div class="space-y-8">
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined mt-1">location_on</span>
+          <div>
+            <div class="font-title-lg mb-1">Our Location</div>
+            <a href="https://maps.app.goo.gl/Brnyc51qkjo3iRxJ9" target="_blank" rel="noopener" class="font-body-md opacity-90 hover:opacity-100 underline underline-offset-2">
+              Main Coast Road, Apia, Samoa
+            </a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined mt-1">schedule</span>
+          <div>
+            <div class="font-title-lg mb-1">Opening Hours</div>
+            <p class="font-body-md opacity-90">Mon – Sat: 8:00 AM – 5:00 PM</p>
+            <p class="font-body-md opacity-75 text-sm mt-1">Closed Sundays</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined mt-1">call</span>
+          <div>
+            <div class="font-title-lg mb-1">Phone</div>
+            <a href="tel:+6857673740" class="font-body-md opacity-90 hover:opacity-100 underline underline-offset-2">+685 7673740</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="material-symbols-outlined mt-1">chat</span>
+          <div>
+            <div class="font-title-lg mb-1">Facebook</div>
+            <a href="https://www.facebook.com/p/SEKI-SHINE-CAR-WASH-100085813929223/" target="_blank" rel="noopener" class="font-body-md opacity-90 hover:opacity-100 underline underline-offset-2">
+              Seki Shine Car Wash
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 flex gap-4 flex-wrap">
+        <a href="tel:+6857673740" class="flex items-center gap-2 bg-on-primary/10 hover:bg-on-primary/20 text-on-primary px-6 py-3 rounded-full font-body-md font-semibold transition-colors">
+          <span class="material-symbols-outlined text-base">call</span> Call Us
+        </a>
+        <a href="https://www.facebook.com/p/SEKI-SHINE-CAR-WASH-100085813929223/" target="_blank" rel="noopener" class="flex items-center gap-2 bg-on-primary/10 hover:bg-on-primary/20 text-on-primary px-6 py-3 rounded-full font-body-md font-semibold transition-colors">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Message Us
+        </a>
+      </div>
+    </div>
+    <div class="w-full lg:w-1/2 min-h-[400px] relative">
+      <iframe
+        src="https://maps.google.com/maps?q=-13.831835,-171.769777&t=&z=17&ie=UTF8&iwloc=&output=embed"
+        class="w-full h-full border-0 min-h-[400px]"
+        allowfullscreen=""
+        loading="lazy"
+        title="Seki Shine location">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center px-margin-mobile md:px-margin-desktop py-lg gap-md max-w-full mx-auto">
+    <div>
+      <div class="font-display-lg text-headline-md-mobile text-on-surface font-extrabold uppercase mb-2">Seki Shine</div>
+      <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">
+        Premium car care with island pride. Quality you can see, service you can trust.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-x-gutter gap-y-4">
+      <a href="#services" class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all">Services</a>
+      <a href="#about" class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all">About</a>
+      <a href="#contact" class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all">Contact</a>
+      <a href="https://www.facebook.com/p/SEKI-SHINE-CAR-WASH-100085813929223/" target="_blank" rel="noopener" class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline transition-all">Facebook</a>
+    </div>
+    <div class="w-full md:w-auto text-on-surface-variant font-body-md text-body-md mt-4 md:mt-0">
+      © 2025 Seki Shine Samoa. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- SCRIPTS -->
+<!-- ============================================================ -->
+<script>
+// ---- Smooth scroll ----
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+
+// ---- Active nav highlight ----
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (pageYOffset >= s.offsetTop - 200) current = s.id; });
+  navLinks.forEach(l => {
+    l.classList.remove('text-primary','border-b-2','border-primary','font-bold');
+    l.classList.add('text-on-surface-variant','font-medium');
+    if (l.getAttribute('href') === `#${current}`) {
+      l.classList.add('text-primary','border-b-2','border-primary','font-bold');
+      l.classList.remove('text-on-surface-variant','font-medium');
+    }
+  });
+});
+
+// ---- Mobile menu ----
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  document.getElementById('hb-1').style.transform = open ? 'translateY(8px) rotate(45deg)' : '';
+  document.getElementById('hb-2').style.opacity = open ? '0' : '1';
+  document.getElementById('hb-3').style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+});
+function closeMobileMenu() { mobileMenu.classList.remove('open'); ['hb-1','hb-2','hb-3'].forEach(id => { document.getElementById(id).style.transform=''; document.getElementById('hb-2').style.opacity='1'; }); }
+
+// ---- Contact popup ----
+function openModal() {
+  document.getElementById('booking-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('booking-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('close-modal').addEventListener('click', closeModal);
+document.getElementById('booking-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body></html>

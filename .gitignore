@@ -1,0 +1,6 @@
+.claude/
+extracted/
+*.zip
+site/.claude/
+site/book.html
+site/screen.png
